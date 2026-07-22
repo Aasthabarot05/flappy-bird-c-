@@ -17,9 +17,9 @@ COORD CursorPosition;
 int pipePos[3];
 int gapPos[3];
 int pipeFlag[3];
-string bird[2][6] = {
-    {" ", " ", "🐤", " ", " ", " "},
-    {" ", " ", " ", " ", " ", " "}
+string bird[2] = {
+    {"   🐥   "},
+    {"        "}
 };
 int birdPos = 6;
 int score = 0;
@@ -82,16 +82,18 @@ void erasePipe(int ind) {
     }
 }
 
-void drawBird() {
+void drawBird()
+{
     for (int i = 0; i < 2; i++)
-        for (int j = 0; j < 6; j++)
-            gotoxy(j + 2, i + birdPos), cout << bird[i][j];
+    {
+        gotoxy(2, birdPos + i);
+        cout << bird[i];
+    }
 }
 
 void eraseBird() {
-    for (int i = 0; i < 2; i++)
-        for (int j = 0; j < 6; j++)
-            gotoxy(j + 2, i + birdPos), cout << " ";
+    gotoxy(4, birdPos);
+    cout << "  ";   // erase two cells
 }
 
 int collision() {
