@@ -7,21 +7,17 @@
 #define SCREEN_HEIGHT 26
 #define WIN_WIDTH 70
 #define GAP_SIZE 7
-#define PIPE_DIF 45
 
 using namespace std;
 
 HANDLE console = GetStdHandle(STD_OUTPUT_HANDLE);
 COORD CursorPosition;
 
-int pipePos[3];
-int gapPos[3];
-int pipeFlag[3];
-string bird[2] = {
-    {"   🐥   "},
-    {"        "}
-};
-int birdPos = 6;
+int pipePos[2];
+int gapPos[2];
+int pipeFlag[2];
+string bird = "🐥";
+int birdPos = 7;
 int score = 0;
 
 void gotoxy(int x, int y) {
@@ -29,15 +25,6 @@ void gotoxy(int x, int y) {
     CursorPosition.Y = y;
     SetConsoleCursorPosition(console, CursorPosition);
 }
-
-void setcursor(bool visible, DWORD size) {
-    if (size == 0) size = 20;
-    CONSOLE_CURSOR_INFO lpCursor;
-    lpCursor.bVisible = visible;
-    lpCursor.dwSize = size;
-    SetConsoleCursorInfo(console, &lpCursor);
-}
-
 
 void drawBorder() {
     // Top and bottom borders
@@ -50,11 +37,8 @@ void drawBorder() {
     for (int i = 1; i < SCREEN_HEIGHT; i++) {
         gotoxy(0, i); cout << "🧱";                  // Left wall
         gotoxy(WIN_WIDTH, i); cout << "🧱";          // Right wall
-    }
-
-   
+    }  
 }
-
 
 void genPipe(int ind) {
     gapPos[ind] = 3 + rand() % 14;
@@ -82,22 +66,18 @@ void erasePipe(int ind) {
     }
 }
 
-void drawBird()
-{
-    for (int i = 0; i < 2; i++)
-    {
-        gotoxy(2, birdPos + i);
-        cout << bird[i];
-    }
+void drawBird() {
+    gotoxy(4, birdPos);
+    cout << bird;
 }
 
 void eraseBird() {
     gotoxy(4, birdPos);
-    cout << "  ";   // erase two cells
+    cout << "  ";
 }
 
 int collision() {
-    if (pipePos[0] >= 61) {
+    if (pipePos[0] >= 64) {
         if (birdPos < gapPos[0] || birdPos > gapPos[0] + GAP_SIZE)
             return 1;
     }
@@ -129,7 +109,7 @@ void instructions() {
 }
 
 void play() {
-    birdPos = 6;
+    birdPos = 7;
     score = 0;
     pipeFlag[0] = 1;
     pipeFlag[1] = 0;
@@ -153,8 +133,8 @@ void play() {
     while (true) {
         if (kbhit()) {
             char ch = getch();
-            if (ch == 32 && birdPos > 3) birdPos -= 3;
-            if (ch == 27) break;
+            if (ch == 32 && birdPos > 3) birdPos -= 3;   // 32 = Spacebar
+            if (ch == 27) break;                         // 27 = Escape
         }
 
         drawBird();
@@ -198,8 +178,7 @@ void play() {
 
 int main() {
     SetConsoleOutputCP(CP_UTF8); // Enable emoji support
-    setcursor(0, 0);
-    srand((unsigned)time(NULL));
+    srand(time(0));
 
     while (1) {
         system("cls");
